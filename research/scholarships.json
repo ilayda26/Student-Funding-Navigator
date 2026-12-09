@@ -1,0 +1,52 @@
+
+[
+  {
+    "scholarship_id": "50026200",
+    "provider": "DAAD",
+    "name": "Study Scholarships - Master Studies for All Academic Disciplines",
+    "target_country": "Germany",
+    "degree_level": "Master",
+    "application_stage": "before_starting_master",
+    "funding": {
+      "monthly_amount": 992,
+      "currency": "EUR",
+      "annual_study_allowance": 460,
+      "minimum_duration_months": 10,
+      "maximum_duration_months": 24,
+      "tuition_fees_covered": false
+    },
+    "eligibility": {
+      "first_degree_required_by_funding_start": true,
+      "usual_maximum_years_since_degree": 6,
+      "maximum_residence_in_germany_months": 15,
+      "already_started_master_in_germany_allowed": false,
+      "recognised_university_required": true,
+      "language_proof_required": true
+    },
+    "application": {
+      "funding_year": 2027,
+      "usual_funding_start": "2027-10-01",
+      "deadline": null,
+      "method": "online",
+      "required_documents": [
+        "Curriculum vitae",
+        "Motivation letter",
+        "University admission letter",
+        "Preferred Master's programmes form",
+        "Transcript of records",
+        "University degree certificate",
+        "Language proficiency certificate",
+        "Academic recommendation letter"
+      ]
+    },
+    "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
+    "last_checked": "2026-11-26",
+    "verification_status": "partially_verified",
+    "notes": [
+      "Country-specific requirements must be checked.",
+      "The six-year degree rule is a general rule.",
+      "Exact application deadline was not extracted.",
+      "Additional conditions and alternative study routes exist."
+    ]
+  }
+]
