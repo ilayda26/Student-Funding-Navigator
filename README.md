@@ -1,127 +1,299 @@
-Student Funding Navigator
-A Scholarship & Financial Aid Decision Support System
 
-Student Funding Navigator is an academic software engineering project designed to help prospective and enrolled international Master's students in Germany discover scholarship opportunities, understand recorded eligibility requirements and organise their applications.
+# Student Funding Navigator
 
-The system uses an explainable rule-based approach rather than machine learning. Its results are preliminary guidance, not official scholarship eligibility decisions.
-Features
-- Student registration, login and profile management.
-- Scholarship search and filtering by degree level and preliminary eligibility status.
-- Rule-based eligibility assessment with individual explanations, missing information and criteria requiring manual review.
-- Scholarship details, funding information, official source links and recorded application periods.
-- Personal saved scholarships, application status tracking and document checklists.
-- Deadline tracking for saved scholarships.
-- Administrator-managed scholarship records and source-change review.
-- Source monitoring that compares extracted page text with a previously accepted snapshot.
-- Automated unit and integration tests.
-The application does not submit scholarship applications, upload supporting documents to providers or guarantee funding. Application statuses and checklist completion are maintained by students themselves.
-Technology stack
-Component	Technology
-Programming language	Python 3.14.3
-Backend and web framework	Django 6.1.4
-Frontend	Django templates, HTML, CSS, JavaScript
-Database	PostgreSQL
-Database driver	Psycopg
-Source retrieval and parsing	Requests, Beautiful Soup
-Configuration	python-dotenv
-Testing	Django test framework and unittest.mock
-Version control	Git and GitHub
-Versions above reflect the local development environment. Exact installed Python dependencies are listed in backend/requirements.txt.
-Repository structure
+### A Scholarship & Financial Aid Decision Support System
+
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-6.1-092E20?logo=django&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-32%2F32%20Passed-success)
+
+## Overview
+
+Student Funding Navigator is a web-based decision support system designed to help prospective and enrolled international Master's students in Germany discover scholarship opportunities, assess eligibility requirements, and manage their applications.
+
+The system combines a curated scholarship dataset with an explainable rule-based eligibility engine, application tracking, and source monitoring.
+
+Developed as an individual End-to-End Software Engineering Project at GISMA University of Applied Sciences.
+
+## Key Features
+
+- **Student Profile Management:** Create an account and manage academic and personal eligibility information.
+- **Scholarship Discovery:** Search and filter available scholarship opportunities.
+- **Eligibility Assessment:** Evaluate student profiles against recorded scholarship requirements with individual explanations.
+- **Saved Scholarships:** Bookmark relevant funding opportunities.
+- **Application Tracking:** Manage and update application statuses.
+- **Document Checklist:** Track required documents and preparation progress.
+- **Deadline Tracking:** Monitor recorded application deadlines.
+- **Source Monitoring:** Detect changes in official scholarship source pages.
+- **Administration:** Manage scholarship records and review detected source changes.
+
+## Technology Stack
+
+| Component | Technology |
+| --- | --- |
+| Programming Language | Python 3.14.3 |
+| Backend | Django 6.1.4 |
+| Frontend | HTML, CSS, JavaScript, Django Templates |
+| Database | PostgreSQL |
+| Database Driver | Psycopg |
+| Data Collection | Requests, Beautiful Soup |
+| Dataset Format | JSON |
+| Testing | Django Test Framework, unittest.mock |
+| Version Control | Git, GitHub |
+
+## System Architecture
+
+The application follows a modular architecture based on Django's Model-View-Template (MVT) pattern.
+
+- **Presentation Layer:** Django templates, HTML, CSS and JavaScript.
+- **Application Layer:** Authentication, profile management, application tracking and eligibility evaluation.
+- **Data Layer:** PostgreSQL database managed through the Django ORM.
+- **Monitoring Layer:** Source retrieval, content comparison and administrative review.
+
+The eligibility engine is separated from the presentation layer to improve maintainability and testability.
+
+## Repository Structure
+
+```text
 Student-Funding-Navigator/
 ├── backend/
-│   ├── config/                 # Django settings and root URL configuration
-│   ├── scholarships/           # Scholarship model, eligibility logic and admin
-│   │   ├── management/commands/ # Dataset import and source monitoring
+│   ├── config/
+│   ├── scholarships/
+│   │   ├── management/commands/
 │   │   ├── migrations/
+│   │   ├── admin.py
+│   │   ├── models.py
 │   │   ├── services.py
 │   │   └── tests.py
-│   ├── students/               # Profiles, saved items, tracking and views
+│   ├── students/
 │   │   ├── migrations/
 │   │   ├── templates/students/
 │   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── urls.py
+│   │   ├── views.py
 │   │   └── tests.py
-│   ├── .env.example            # Environment variable template
+│   ├── .env.example
 │   ├── manage.py
 │   └── requirements.txt
-├── research/                    # Research scripts and curated JSON dataset
+├── research/
+│   ├── Research scripts
 │   └── scholarships.json
 ├── .gitignore
-├── README.md
-└── requirements.md
-Local installation (Windows PowerShell)
-1. Prerequisites
-Install Git, Python 3.14 (the development environment used Python 3.14.3), and a running PostgreSQL server. The database user must have permission to create tables in the application database. To run the automated tests, the user must also have permission to create a separate test database.
-2. Clone the repository and create a virtual environment
+└── README.md
+```
+
+## Scholarship Dataset
+
+The initial dataset contains five scholarship opportunities collected from official funding providers.
+
+| Provider | Target Degree |
+| --- | --- |
+| DAAD | Master's |
+| Heinrich Böll Foundation | Master's |
+| Friedrich Ebert Foundation | Master's |
+| Friedrich Naumann Foundation | Master's |
+| Rosa Luxemburg Foundation | Master's |
+
+Each scholarship record contains funding information, eligibility requirements, application periods, document requirements, official source URLs and verification information.
+
+The curated dataset is available in [`research/scholarships.json`](research/scholarships.json).
+
+The research directory also contains experimental scripts used during source accessibility testing, data extraction and monitoring research. These scripts are not required to run the main application and may require additional dependencies or locally downloaded source files.
+
+## Rule-Based Eligibility Assessment
+
+The eligibility engine compares student profile information with structured scholarship requirements.
+
+The system produces three preliminary assessment outcomes:
+
+| Outcome | Description |
+| --- | --- |
+| Potentially Eligible | The evaluated requirements appear to be satisfied. |
+| Needs Review | Information is missing, additional conditions apply, or further verification is required. |
+| Not Eligible | One or more recorded eligibility requirements are not satisfied. |
+
+The assessment includes individual explanations to help students understand the results.
+
+The system does not use machine learning or predictive eligibility scoring.
+
+## Installation and Setup
+
+### 1. Prerequisites
+
+- Python 3.14
+- PostgreSQL
+- Git
+
+### 2. Clone the Repository
+
+```powershell
 git clone https://github.com/ilayda26/Student-Funding-Navigator.git
-cd Student-Funding-Navigator\backend
+cd Student-Funding-Navigator/backend
+```
+
+### 3. Create a Virtual Environment
+
+```powershell
 py -3.14 -m venv venv
+```
+
+Install the required dependencies:
+
+```powershell
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
-The explicit virtual-environment Python path ensures that commands use the correct interpreter, even when another Python installation is present.
-3. Configure PostgreSQL and environment variables
-Create a PostgreSQL database named student_funding_navigator, for example using pgAdmin. An existing PostgreSQL account with the appropriate permissions can be used for local development.
+```
 
-Copy the configuration template:
+### 4. Configure the Database
+
+Create a PostgreSQL database named:
+
+```text
+student_funding_navigator
+```
+
+Create a local environment configuration file:
+
+```powershell
 Copy-Item .env.example .env
-Generate a development secret key:
+```
+
+Generate a Django secret key:
+
+```powershell
 .\venv\Scripts\python.exe -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-Open backend/.env (or .env when already inside backend) and replace the example secret key and database password with your local values. Adjust the database name, username, host and port if necessary. Never commit the real .env file.
-4. Initialise the database
+```
+
+Configure the `.env` file with your generated secret key and PostgreSQL credentials.
+
+```dotenv
+DJANGO_SECRET_KEY=your-secret-key
+DB_NAME=student_funding_navigator
+DB_USER=postgres
+DB_PASSWORD=your-password
+DB_HOST=localhost
+DB_PORT=5432
+```
+
+Never commit the actual `.env` file to version control.
+
+### 5. Apply Database Migrations
+
+```powershell
 .\venv\Scripts\python.exe manage.py migrate
+```
+
+### 6. Import the Scholarship Dataset
+
+```powershell
 .\venv\Scripts\python.exe manage.py import_scholarships
+```
+
+### 7. Create an Administrator Account
+
+```powershell
 .\venv\Scripts\python.exe manage.py createsuperuser
-The import command loads the curated dataset from research/scholarships.json. It creates new records or updates existing records by scholarship ID. The superuser is used to access the administrative interface; students can register through the student-facing application.
-5. Run the application
+```
+
+### 8. Run the Application
+
+```powershell
 .\venv\Scripts\python.exe manage.py runserver
-Open:
-- Student registration: http://127.0.0.1:8000/accounts/register/
-- Student login: http://127.0.0.1:8000/accounts/login/
-- Administration: http://127.0.0.1:8000/admin/
-The Django development server is intended for local demonstration and testing, not production deployment.
-Eligibility assessment
-The application compares student profile information with structured scholarship requirements. Individual checks can indicate that a requirement is met, not met, unknown, requires action or requires manual review. These checks contribute to one of three overall results:
-- Potentially Eligible: the recorded checks support preliminary eligibility without unresolved review conditions.
-- Needs Review: information, evidence, further action or manual assessment is required.
-- Not Eligible: at least one recorded requirement is not met.
-The results are limited to the rules available in the dataset. A negative result is not a formal rejection by a scholarship provider. Academic performance, individual exceptions, nationality-specific rules and other complex conditions may require direct review.
-Dataset and research
-The curated dataset currently contains five scholarship records from the following providers:
-- DAAD
-- Heinrich Böll Foundation
-- Friedrich Ebert Foundation
-- Friedrich Naumann Foundation for Freedom
-- Rosa Luxemburg Foundation
-Each record contains structured eligibility and application information, funding fields, an official source URL, a verification date/status and notes. Unknown information is represented explicitly rather than invented. The current records are marked partially_verified; some dates are based on recurring schedules and some requirements remain subject to provider confirmation.
+```
 
-Research scripts in research/ document exploratory source access, extraction and monitoring experiments. They are not required to run the Django application. Some exploratory PDF scripts require additional packages (such as pypdf) or locally obtained source files. Raw downloaded documents and source snapshots are intentionally excluded from the current Git working tree's tracked files; older repository history may still contain previously committed copies.
-Source monitoring
-From the backend directory, run:
+| Page | URL |
+| --- | --- |
+| Student Login | http://127.0.0.1:8000/accounts/login/ |
+| Student Registration | http://127.0.0.1:8000/accounts/register/ |
+| Student Dashboard | http://127.0.0.1:8000/accounts/dashboard/ |
+| Administration | http://127.0.0.1:8000/admin/ |
+
+## Source Monitoring
+
+The source monitoring mechanism retrieves official scholarship pages and compares their extracted content with previously accepted snapshots.
+
+```powershell
 .\venv\Scripts\python.exe manage.py monitor_sources
-To check a single record:
-.\venv\Scripts\python.exe manage.py monitor_sources --scholarship-id 50026200
-The command retrieves the main configured source page, extracts text and compares it with the accepted snapshot. Changed content is stored for administrative review. An administrator can inspect the displayed differences and use Accept Reviewed Changes to establish the new comparison baseline.
+```
 
-Accepting a snapshot does not automatically update scholarship eligibility rules or certify the accuracy of the dataset. Scholarship data must be reviewed and updated separately. Source checks are manually initiated; no background scheduler is configured. Text changes may be caused by translation, layout or other non-policy changes, and the mechanism does not monitor every linked document or supplementary reference.
-Testing and evaluation
-Run from the backend directory:
-.\venv\Scripts\python.exe manage.py check
-.\venv\Scripts\python.exe manage.py test scholarships students --verbosity 2
-Recorded local test result after the final dataset import (17 December 2026):
-Test group	Passed	Total
-Eligibility unit tests	10	10
-Source monitoring tests	2	2
-Student integration tests	20	20
-Total	32	32
-The reported execution time was 5.626 seconds, with no test failures or errors. Tests use a separate database and the monitoring tests mock retrieved source content. These results demonstrate the tested behaviours, not exhaustive coverage or verification of all scholarship rules.
+The monitoring workflow consists of:
 
-A manual source monitoring run also detected a change after the Rosa Luxemburg source was switched from English to German. After administrator acceptance, a subsequent run reported no changes for all five configured sources. This demonstrates snapshot comparison and review, not a confirmed change in scholarship policy.
-Limitations and future work
-- The dataset covers five selected scholarship records rather than all funding opportunities in Germany.
-- Some eligibility rules, deadlines, funding amounts and document lists remain incomplete or conditional.
-- The platform is a decision support tool, not a funding provider or application submission system.
-- Monitoring is manual and limited to configured main source pages.
-- Source text changes are not automatically translated into structured rules.
-- A fresh installation on an independent environment and production deployment/security review are not yet verified.
-- Broader dataset coverage, scheduled monitoring, notifications and additional testing could be considered in future work.
-Author
-Ilayda Ray — Software Engineering student, GISMA University of Applied Sciences.
+1. Retrieving official source content.
+2. Comparing current and previous snapshots.
+3. Detecting content changes.
+4. Flagging changes for administrative review.
+5. Accepting reviewed content as the new monitoring baseline.
+
+Monitoring is initiated manually. Detected changes do not automatically modify scholarship eligibility requirements.
+
+## Testing and Evaluation
+
+The application was evaluated through automated unit tests, integration tests and manual functional testing.
+
+### Run Automated Tests
+
+```powershell
+.\venv\Scripts\python.exe manage.py test scholarships students
+```
+
+The PostgreSQL user must have permission to create a temporary test database.
+
+### Test Results
+
+| Test Category | Total | Passed |
+| --- | ---: | ---: |
+| Eligibility Unit Tests | 10 | 10 |
+| Source Monitoring Tests | 2 | 2 |
+| Student Integration Tests | 20 | 20 |
+| **Total** | **32** | **32** |
+
+Latest recorded development test results:
+
+```text
+Ran 32 tests in 5.626s
+
+OK
+```
+
+All implemented automated tests passed in the local development environment.
+
+## Limitations
+
+- The initial dataset is limited to five scholarship opportunities.
+- Scholarship information is partially verified and may change.
+- Individual eligibility exceptions require manual assessment.
+- Source monitoring requires administrative review.
+- The platform does not submit applications to scholarship providers.
+- Application statuses and document completion are maintained by students.
+- Eligibility results are preliminary guidance, not official funding decisions.
+
+## Future Improvements
+
+- Expansion of the scholarship dataset.
+- Scheduled source monitoring.
+- Personalised deadline notifications.
+- Additional eligibility criteria.
+- Multilingual support.
+- User experience evaluation with international students.
+
+## Official Data Sources
+
+- [DAAD](https://www.daad.de/)
+- [Heinrich Böll Foundation](https://www.boell.de/)
+- [Friedrich Ebert Foundation](https://www.fes.de/)
+- [Friedrich Naumann Foundation](https://www.freiheit.org/)
+- [Rosa Luxemburg Foundation](https://www.rosalux.de/)
+
+## Author
+
+**Ilayda Ray**
+
+Software Engineering Student  
+GISMA University of Applied Sciences
+
+End-to-End Software Engineering Project
+
+---
+
+*Developed for academic purposes.*
