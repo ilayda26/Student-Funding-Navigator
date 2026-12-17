@@ -294,6 +294,3 @@ GISMA University of Applied Sciences
 
 End-to-End Software Engineering Project
 
----
-
-*Developed for academic purposes.*
