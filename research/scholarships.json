@@ -19,9 +19,12 @@
       "first_degree_required_by_funding_start": true,
       "usual_maximum_years_since_degree": 6,
       "maximum_residence_in_germany_months": 15,
+      "residence_reference": "deadline",
       "already_started_master_in_germany_allowed": false,
       "recognised_university_required": true,
-      "language_proof_required": true
+      "language_proof_required": true,
+      "academic_performance_review_required": true,
+      "additional_selection_review_required": true
     },
     "application": {
       "funding_year": 2027,
@@ -40,13 +43,282 @@
       ]
     },
     "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
-    "last_checked": "2026-11-26",
+    "last_checked": "2026-12-17",
     "verification_status": "partially_verified",
     "notes": [
-      "Country-specific requirements must be checked.",
-      "The six-year degree rule is a general rule.",
-      "Exact application deadline was not extracted.",
-      "Additional conditions and alternative study routes exist."
+      "Country-specific requirements and deadlines must be checked.",
+      "The usual six-year rule concerns the most recent degree at the application deadline.",
+      "The residence limit applies at the application deadline.",
+      "The exact country-specific deadline has not been verified.",
+      "Language proof must match the teaching language and programme requirements.",
+      "Admission evidence may be submitted before funding begins if unavailable at application.",
+      "The first degree must be completed by funding start.",
+      "Funding normally starts in October 2027; an earlier language course is possible.",
+      "Other study routes, selection criteria and additional documents require review."
+    ]
+  },
+  {
+    "scholarship_id": "BOELL-INTL-MASTER-2027",
+    "provider": "Heinrich Böll Foundation",
+    "name": "International Graduate Scholarship - Master's Programme",
+    "target_country": "Germany",
+    "degree_level": "Master",
+    "application_stage": "before_starting_master",
+    "funding": {
+      "monthly_amount": null,
+      "currency": "EUR",
+      "annual_study_allowance": null,
+      "minimum_duration_months": null,
+      "maximum_duration_months": null,
+      "tuition_fees_covered": null
+    },
+    "eligibility": {
+      "completed_first_degree_required": true,
+      "first_degree_completed_abroad_required": true,
+      "already_started_master_in_germany_allowed": false,
+      "recognised_university_required": true,
+      "full_time_study_required": true,
+      "minimum_master_duration_semesters": 4,
+      "minimum_german_level": "B2",
+      "german_language_proof_required": true,
+      "social_engagement_important": true,
+      "academic_performance_review_required": true,
+      "additional_selection_review_required": true
+    },
+    "application": {
+      "funding_year": 2027,
+      "usual_funding_start": null,
+      "deadline": null,
+      "method": "online",
+      "required_documents": [
+        "Proof of completed first degree abroad",
+        "Proof of German language proficiency (B2 or DSH I)",
+        "Application form",
+        "Academic reference",
+        "Reference on social commitment",
+        "University admission or enrolment evidence"
+      ],
+      "application_period_start": "2027-01-15",
+      "supplementary_source_urls": [
+        "https://www.boell.de/en/application"
+      ]
+    },
+    "source_url": "https://www.boell.de/en/applying-scholarship",
+    "last_checked": "2026-12-17",
+    "verification_status": "partially_verified",
+    "notes": [
+      "The published general spring window is 15 January to 1 March 2027.",
+      "A first-cycle programme restriction from 1 March 2027 makes Master funding availability uncertain. Do not treat this as a confirmed open Master call.",
+      "Recorded Master criteria describe the published graduate route, subject to confirmation that it remains available.",
+      "DAC-country applicants who have not moved to Germany receive priority; country eligibility requires review.",
+      "The application page specifies B2 or DSH I; other provider materials may differ. Confirm acceptable proof.",
+      "Admission or enrolment evidence may be submitted by the selection interview under the published procedure.",
+      "The complete current document list and funding amount remain unverified."
+    ]
+  },
+  {
+    "scholarship_id": "FES-INTL-MASTER-2027",
+    "provider": "Friedrich Ebert Foundation",
+    "name": "Scholarship for International Students - Master's Programme",
+    "target_country": "Germany",
+    "degree_level": "Master",
+    "application_stage": "before_or_at_first_master_semester",
+    "funding": {
+      "monthly_amount": 992,
+      "currency": "EUR",
+      "annual_study_allowance": null,
+      "minimum_duration_months": null,
+      "maximum_duration_months": null,
+      "tuition_fees_covered": null
+    },
+    "eligibility": {
+      "university_enrollment_required": true,
+      "recognised_university_required": true,
+      "maximum_current_master_semester": 1,
+      "minimum_master_duration_semesters": 3,
+      "full_time_study_required": true,
+      "minimum_german_level": "B2",
+      "german_language_proof_required": false,
+      "maximum_residence_in_germany_months": 15,
+      "residence_reference": "application",
+      "residence_exceptions_possible": true,
+      "social_engagement_important": true,
+      "academic_performance_review_required": true,
+      "additional_selection_review_required": true
+    },
+    "application": {
+      "funding_year": 2027,
+      "usual_funding_start": null,
+      "deadline": "2027-05-31",
+      "method": "online",
+      "required_documents": [
+        "Proof of enrolment at a German university",
+        "First graded academic records"
+      ],
+      "application_periods": [
+        {
+          "semester": "Summer semester 2027",
+          "deadline": "2027-05-31"
+        },
+        {
+          "semester": "Winter semester 2027/2028",
+          "deadline": "2027-11-30"
+        }
+      ],
+      "supplementary_source_urls": [
+        "https://www.fes.de/studienfoerderung/faq/foerderung-von-auslaendischen-studierenden",
+        "https://www.fes.de/studienfoerderung/information-in-english"
+      ]
+    },
+    "source_url": "https://www.fes.de/studienfoerderung/stipendium/grundfoerderung-fuer-auslaender-innen",
+    "last_checked": "2026-12-17",
+    "verification_status": "partially_verified",
+    "notes": [
+      "Applicants must already study at a German public or recognised university; confirm enrolment timing with the provider.",
+      "Apply before or at the beginning of the first Master semester.",
+      "The 2027 dates are projections from the recurring semester schedule, not individually verified deadlines.",
+      "B2 proficiency is accepted without a formal language certificate; applications are in German.",
+      "The general official exclusions include programmes shorter than three semesters and part-time study.",
+      "Nationality and funding-route restrictions require individual review; not every foreign national qualifies.",
+      "Study, research and preparation-related stays can be exempt from the residence limit.",
+      "Academic records, engagement and selection criteria need individual assessment; check the full document list and application stages."
+    ]
+  },
+  {
+    "scholarship_id": "FNS-NON-EU-MASTER-2027",
+    "provider": "Friedrich Naumann Foundation for Freedom",
+    "name": "Scholarship for Foreign Students from Non-EU Countries",
+    "target_country": "Germany",
+    "degree_level": "Master",
+    "application_stage": "before_or_during_master_studies",
+    "funding": {
+      "monthly_amount": null,
+      "currency": "EUR",
+      "annual_study_allowance": null,
+      "minimum_duration_months": 12,
+      "maximum_duration_months": 24,
+      "tuition_fees_covered": null,
+      "maximum_monthly_amount": 934
+    },
+    "eligibility": {
+      "non_eu_citizenship_required": true,
+      "recognised_university_required": true,
+      "full_time_study_required": true,
+      "minimum_remaining_semesters": 2,
+      "remaining_semesters_at_funding_start": true,
+      "minimum_german_level": "B2",
+      "german_language_proof_required": false,
+      "maximum_residence_in_germany_months": 15,
+      "residence_reference": "funding_start",
+      "residence_exceptions_possible": true,
+      "social_engagement_important": true,
+      "academic_performance_review_required": true,
+      "additional_selection_review_required": true
+    },
+    "application": {
+      "funding_year": 2027,
+      "usual_funding_start": null,
+      "deadline": "2027-04-30",
+      "method": "online",
+      "required_documents": [
+        "Two academic letters of reference",
+        "Proof of university admission or application for admission",
+        "Passport or identity document with residence permit, as applicable"
+      ],
+      "application_periods": [
+        {
+          "start": "2027-04-01",
+          "deadline": "2027-04-30"
+        },
+        {
+          "start": "2027-10-01",
+          "deadline": "2027-10-31"
+        }
+      ],
+      "supplementary_source_urls": [
+        "https://www.freiheit.org/faq"
+      ]
+    },
+    "source_url": "https://www.freiheit.org/scholarships-foreign-students-non-eu-countries-1",
+    "last_checked": "2026-12-17",
+    "verification_status": "partially_verified",
+    "notes": [
+      "This route is for non-EU applicants; other funding routes exist.",
+      "Two semesters must remain at funding start. The FAQ advises applying by the third-to-last semester; review actual dates.",
+      "Admission may be pending at application; enrolment evidence is required by the interview under the published procedure.",
+      "B2 German is required; a formal language test is not mandatory. Applications and interviews are in German.",
+      "Research and study-related residence exceptions require review.",
+      "The 2027 dates are derived from recurring April and October application windows.",
+      "934 EUR is the maximum published student payment, not a guaranteed amount.",
+      "An initial one-year award can be extended for another year. Additional conditions and the full checklist need review."
+    ]
+  },
+  {
+    "scholarship_id": "RLS-INTL-MASTER-2028",
+    "provider": "Rosa Luxemburg Foundation",
+    "name": "International Scholarship for Master's Students",
+    "target_country": "Germany",
+    "degree_level": "Master",
+    "application_stage": "before_or_during_master_studies",
+    "funding": {
+      "monthly_amount": null,
+      "currency": "EUR",
+      "annual_study_allowance": null,
+      "minimum_duration_months": null,
+      "maximum_duration_months": null,
+      "tuition_fees_covered": false
+    },
+    "eligibility": {
+      "completed_first_degree_required": true,
+      "university_admission_or_enrollment_required": true,
+      "recognised_university_required": true,
+      "full_time_study_required": true,
+      "minimum_german_level": "B2",
+      "german_language_proof_required": true,
+      "maximum_residence_in_germany_months": 15,
+      "residence_reference": "application",
+      "residence_exceptions_possible": true,
+      "social_engagement_important": true,
+      "academic_performance_review_required": true,
+      "additional_selection_review_required": true
+    },
+    "application": {
+      "funding_year": 2028,
+      "usual_funding_start": "2028-04-01",
+      "deadline": "2027-10-01",
+      "method": "online",
+      "required_documents": [
+        "Proof of completed Bachelor's degree",
+        "Proof of admission or enrolment at a German university",
+        "Proof of German language proficiency (B2)",
+        "Curriculum vitae",
+        "Evidence of current social or civic engagement",
+        "Academic reference",
+        "Academic records from German university, if available",
+        "Extract from study regulations showing standard programme duration",
+        "Passport or identity document",
+        "German visa or residence permit, if applicable"
+      ],
+      "supplementary_source_urls": [
+        "https://www.rosalux.de/stipendienbewerbung",
+        "https://www.rosalux.de/stipendienbewerbung/faq-studierende",
+        "https://www.rosalux.de/stipendienbewerbung/bewerbungsunterlagen-fuer-internationale-studierende"
+      ]
+    },
+    "source_url": "https://www.rosalux.de/stiftung/studienwerk/stipendien/studienstipendium",
+    "last_checked": "2026-12-17",
+    "verification_status": "partially_verified",
+    "notes": [
+      "The German programme page and student FAQ confirm first Master funding; the English page has a misleading translation of a different qualification.",
+      "This route is for foreign nationals studying in Germany who do not belong to the group eligible under Section 8 of BAfoeG. EU citizenship alone does not disqualify an applicant.",
+      "DAC-country applicants who remain in their home country at application receive priority under the published rules.",
+      "A previous completed Master or equivalent degree and a change of subject during Master studies are exclusions requiring individual review.",
+      "Residence is assessed at application, with exceptions for previous study or study preparation in Germany.",
+      "The official next deadline is 1 October 2027 at 23:59; the round is expected to open in August 2027.",
+      "The April 2028 funding start is a planning estimate and has not been confirmed for this route.",
+      "B2 is the usual language requirement. August 2026 document guidance accepted a B1 certificate plus evidence of an ongoing or imminent B2 course; confirm this exception for the 2027 round.",
+      "The checklist is based on August 2026 guidance and may change for the next round. Some documents are conditional.",
+      "Tuition fees are not reimbursed. The exact living allowance remains unverified. Selection and individual eligibility need review."
     ]
   }
 ]

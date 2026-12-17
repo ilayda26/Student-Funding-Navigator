@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -7,9 +8,10 @@ venv/
 .venv/
 env/
 
-# Environment variables and secrets
+# Environment variables
 .env
 .env.*
+!.env.example
 
 # IDE
 .vscode/
@@ -18,3 +20,12 @@ env/
 *.sqlite3
 staticfiles/
 media/
+
+# Raw research snapshots and downloaded documents
+research/boell_snapshot.txt
+research/daad_detail_50026200.txt
+research/daad_extracted.txt
+research/daad_scholarships.pdf
+
+# Allow the example environment configuration
+!backend/.env.example

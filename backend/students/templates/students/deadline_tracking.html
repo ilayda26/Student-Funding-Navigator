@@ -1,0 +1,152 @@
+
+{% extends "students/base.html" %}
+
+{% block title %}Application Deadlines | Student Funding Navigator{% endblock %}
+{% block page_name %}Application Deadlines{% endblock %}
+
+{% block content %}
+
+<h1>Application Deadlines</h1>
+
+<p class="muted">
+    Keep track of recorded application deadlines for your saved scholarships.
+</p>
+
+<div class="card">
+
+    <span class="muted">Tracked Scholarships</span>
+
+    <span class="stat-value">
+        {{ deadline_items|length }}
+    </span>
+
+</div>
+
+{% for item in deadline_items %}
+
+    <article class="card">
+
+        <span class="provider">
+            {{ item.scholarship.provider }}
+        </span>
+
+        <h2>{{ item.scholarship.name }}</h2>
+
+        <p class="muted">Recorded Application Deadline</p>
+
+        <div class="funding">
+            {{ item.deadline }}
+        </div>
+
+        <p>
+
+            {% if item.status == "upcoming" %}
+
+                <span class="status met">Upcoming</span>
+
+            {% elif item.status == "due_today" %}
+
+                <span class="status action_required">Due Today</span>
+
+            {% elif item.status == "overdue" %}
+
+                <span class="status not_met">Deadline Passed</span>
+
+            {% elif item.status == "needs_review" %}
+
+                <span class="status review">Needs Review</span>
+
+            {% else %}
+
+                <span class="status unknown">Not Verified</span>
+
+            {% endif %}
+
+        </p>
+
+        <p>
+            <strong>Funding Year:</strong>
+            {{ item.scholarship.application.funding_year|default:"Not specified" }}
+        </p>
+
+        {% if item.scholarship.application.application_periods %}
+
+            <h3>Other Recorded Application Periods</h3>
+
+            <ul>
+
+                {% for period in item.scholarship.application.application_periods %}
+
+                    <li>
+                        {% if period.semester %}
+                            {{ period.semester }}
+                        {% elif period.start %}
+                            {{ period.start }}
+                        {% else %}
+                            Application period
+                        {% endif %}
+                        &mdash; {{ period.deadline }}
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% endif %}
+
+        <p class="muted">
+            Confirm the deadline applicable to your application
+            on the official website.
+        </p>
+
+        <div class="actions">
+
+            <a class="button"
+               href="{% url 'scholarship_detail' item.scholarship.scholarship_id %}">
+                View Scholarship
+            </a>
+
+            <a class="button button-secondary"
+               href="{{ item.scholarship.source_url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Official Website
+            </a>
+
+        </div>
+
+    </article>
+
+{% empty %}
+
+    <div class="card">
+
+        <h2>No Tracked Scholarships</h2>
+
+        <p class="muted">
+            Save scholarships to start tracking their application deadlines.
+        </p>
+
+        <a class="button"
+           href="{% url 'dashboard' %}#scholarships">
+            Explore Scholarships
+        </a>
+
+    </div>
+
+{% endfor %}
+
+<div class="card">
+
+    <h3>About Application Deadlines</h3>
+
+    <p class="muted">
+        Deadlines may vary depending on nationality, study programme
+        and application cycle. Some recorded dates are provisional.
+        Always confirm the current application period with the
+        scholarship provider.
+    </p>
+
+</div>
+
+{% endblock %}

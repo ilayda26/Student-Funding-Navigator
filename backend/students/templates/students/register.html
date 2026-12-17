@@ -1,0 +1,59 @@
+
+{% extends "students/auth_base.html" %}
+
+{% block title %}Register | Student Funding Navigator{% endblock %}
+
+{% block content %}
+
+<h2>Create your account</h2>
+
+<p class="muted">
+    Start discovering scholarships and managing
+    your funding applications.
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    {% for field in form.visible_fields %}
+
+        <div class="form-field">
+
+            {{ field.label_tag }}
+
+            {{ field }}
+
+            {% if field.help_text %}
+                <div class="help-text">
+                    {{ field.help_text }}
+                </div>
+            {% endif %}
+
+            {{ field.errors }}
+
+        </div>
+
+    {% endfor %}
+
+    {% for field in form.hidden_fields %}
+        {{ field }}
+    {% endfor %}
+
+    <button type="submit">Create Account</button>
+
+</form>
+
+<div class="auth-footer">
+
+    Already have an account?
+
+    <a href="{% url 'login' %}">
+        Sign in
+    </a>
+
+</div>
+
+{% endblock %}

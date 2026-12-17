@@ -1,0 +1,185 @@
+
+{% extends "students/base.html" %}
+
+{% block title %}Document Checklist | Student Funding Navigator{% endblock %}
+{% block page_name %}Document Checklist{% endblock %}
+
+{% block extra_css %}
+<style>
+    .progress-track {
+        height: 12px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 15px 0;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: #16805a;
+        border-radius: 10px;
+    }
+
+    .document-item {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .document-item:last-child {
+        border-bottom: none;
+    }
+
+    .document-label {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        cursor: pointer;
+    }
+
+    .document-label input {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        accent-color: #16805a;
+    }
+
+    .completed-document {
+        color: var(--muted);
+        text-decoration: line-through;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<p>
+    <a href="{% url 'scholarship_detail' scholarship.scholarship_id %}">
+        &larr; Back to Scholarship
+    </a>
+</p>
+
+<h1>Document Checklist</h1>
+
+<p class="muted">
+    Organise your application documents and track your preparation.
+</p>
+
+<div class="card">
+
+    <span class="provider">{{ scholarship.provider }}</span>
+
+    <h2>{{ scholarship.name }}</h2>
+
+</div>
+
+<div class="card">
+
+    <h2>Preparation Progress</h2>
+
+    <span class="stat-value">{{ progress }}%</span>
+
+    <div class="progress-track"
+         role="progressbar"
+         aria-valuenow="{{ progress }}"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-label="Document completion">
+
+        <div class="progress-fill" data-progress="{{ progress }}"></div>"></div>
+
+        <script>
+            document.querySelectorAll(".progress-fill").forEach(function (bar) {
+                bar.style.width = bar.dataset.progress + "%";
+             });
+        </script>
+        
+    </div>
+
+    <p class="muted">
+        {{ completed_documents }} of {{ total_documents }}
+        listed documents completed.
+    </p>
+
+</div>
+
+<div class="card">
+
+    <h2>Application Documents</h2>
+
+    {% for item in checklist_items %}
+
+        <div class="document-item">
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="document_id"
+                       value="{{ item.id }}">
+
+                <label class="document-label">
+
+                    <input type="checkbox"
+                           {% if item.is_completed %}checked{% endif %}
+                           onchange="this.form.submit()">
+
+                    <span class="{% if item.is_completed %}completed-document{% endif %}">
+                        {{ item.document_name }}
+                    </span>
+
+                    {% if item.is_completed %}
+                        <span class="status met">Completed</span>
+                    {% endif %}
+
+                </label>
+
+                <noscript>
+                    <button type="submit">Update</button>
+                </noscript>
+
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <p class="muted">
+            No verified document checklist is currently available
+            for this scholarship.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+<div class="card">
+
+    <h3>Important Information</h3>
+
+    <p class="muted">
+        This checklist is a personal preparation tool.
+        Completing the listed documents does not mean that
+        your application has been submitted or that all official
+        requirements have been fulfilled.
+    </p>
+
+    <div class="actions">
+
+        <a class="button"
+           href="{{ scholarship.source_url }}"
+           target="_blank"
+           rel="noopener noreferrer">
+            Check Official Requirements
+        </a>
+
+        <a class="button button-secondary"
+           href="{% url 'saved_scholarships' %}">
+            My Saved Scholarships
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

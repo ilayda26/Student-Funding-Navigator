@@ -1,0 +1,128 @@
+
+{% extends "students/base.html" %}
+
+{% block title %}My Profile | Student Funding Navigator{% endblock %}
+{% block page_name %}My Profile{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        margin-bottom: 25px;
+    }
+
+    .form-field label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 7px;
+    }
+
+    .form-field input,
+    .form-field select {
+        width: 100%;
+    }
+
+    .help-text {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .errorlist {
+        color: #991b1b;
+        font-size: 13px;
+        padding-left: 18px;
+    }
+
+    @media (max-width: 850px) {
+        .profile-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<h1>My Profile</h1>
+
+<p class="muted">
+    Manage your personal and academic information to improve
+    scholarship matching.
+</p>
+
+<div class="card">
+
+    <h2>Personal & Academic Information</h2>
+
+    <p class="muted">
+        Provide information about your current or planned Master's
+        programme. Leave uncertain information blank or select Unknown.
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="profile-grid">
+
+            {% for field in form.visible_fields %}
+
+                <div class="form-field">
+
+                    {{ field.label_tag }}
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="help-text">
+                            {{ field.help_text }}
+                        </div>
+                    {% endif %}
+
+                    {{ field.errors }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% for field in form.hidden_fields %}
+            {{ field }}
+            {{ field.errors }}
+        {% endfor %}
+
+        <div class="actions">
+
+            <button type="submit">
+                Save Profile
+            </button>
+
+            <a class="button button-secondary"
+               href="{% url 'dashboard' %}">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="card">
+    <h3>How is your information used?</h3>
+
+    <p class="muted">
+        Your profile information is compared with published
+        scholarship requirements using a rule-based eligibility system.
+        The results are preliminary assessments, not official
+        scholarship decisions.
+    </p>
+</div>
+
+{% endblock %}

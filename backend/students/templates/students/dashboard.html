@@ -1,0 +1,250 @@
+
+{% extends "students/base.html" %}
+
+{% block title %}Dashboard | Student Funding Navigator{% endblock %}
+
+{% block page_name %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Welcome, {{ request.user.username }}!</h1>
+
+<p class="muted">
+    Discover funding opportunities for your Master's studies in Germany.
+</p>
+
+<!-- Overview -->
+
+<div class="stats-grid">
+
+    <div class="card">
+        <span class="muted">Available Scholarships</span>
+        <span class="stat-value">{{ total_scholarships }}</span>
+    </div>
+
+    <div class="card">
+        <span class="muted">Saved Scholarships</span>
+        <span class="stat-value">{{ saved_count }}</span>
+        <a href="{% url 'saved_scholarships' %}">View saved scholarships</a>
+    </div>
+
+    <div class="card">
+        <span class="muted">Search Results</span>
+        <span class="stat-value">{{ scholarship_results|length }}</span>
+    </div>
+
+</div>
+
+<!-- Search and Filters -->
+
+<section id="scholarships">
+
+    <div class="card">
+
+        <h2>Find Scholarships</h2>
+
+        <form method="get"
+              action="{% url 'dashboard' %}"
+              class="search-form">
+
+            <input
+                type="search"
+                name="q"
+                aria-label="Search scholarships"
+                placeholder="Search scholarships or providers..."
+                value="{{ search_query }}"
+            >
+
+            <select name="degree_level" aria-label="Degree level">
+
+                <option value="">All Degree Levels</option>
+
+                <option value="Master"
+                    {% if selected_degree == "Master" %}selected{% endif %}>
+                    Master
+                </option>
+
+            </select>
+
+            <select name="status" aria-label="Eligibility status">
+
+                <option value="">All Eligibility Statuses</option>
+
+                <option value="potentially_eligible"
+                    {% if selected_status == "potentially_eligible" %}selected{% endif %}>
+                    Potentially Eligible
+                </option>
+
+                <option value="needs_review"
+                    {% if selected_status == "needs_review" %}selected{% endif %}>
+                    Needs Review
+                </option>
+
+                <option value="not_eligible"
+                    {% if selected_status == "not_eligible" %}selected{% endif %}>
+                    Not Eligible
+                </option>
+
+            </select>
+
+            <button type="submit">Search</button>
+
+            <a class="button button-secondary"
+               href="{% url 'dashboard' %}">
+                Clear Filters
+            </a>
+
+        </form>
+
+    </div>
+
+    <h2>Scholarship Opportunities</h2>
+
+    <p class="muted">
+        {{ scholarship_results|length }} scholarship(s) found.
+        Eligibility results are preliminary assessments.
+    </p>
+
+    <div class="scholarship-grid">
+
+        {% for item in scholarship_results %}
+
+            <article class="card scholarship-card">
+
+                <span class="provider">
+                    {{ item.scholarship.provider }}
+                </span>
+
+                <h3>{{ item.scholarship.name }}</h3>
+
+                <p class="muted">
+                    {{ item.scholarship.target_country }}
+                    &middot;
+                    {{ item.scholarship.degree_level }}
+                </p>
+
+                <div class="funding">
+
+                    {% if item.scholarship.funding.monthly_amount != None %}
+
+                        {{ item.scholarship.funding.monthly_amount }}
+                        {{ item.scholarship.funding.currency }}
+
+                    {% elif item.scholarship.funding.maximum_monthly_amount %}
+
+                        Up to
+                        {{ item.scholarship.funding.maximum_monthly_amount }}
+                        {{ item.scholarship.funding.currency }}
+
+                    {% else %}
+
+                        Not specified
+
+                    {% endif %}
+
+                </div>
+
+                <p class="muted">Monthly funding</p>
+
+                <p>
+                    {% if item.result.status == "potentially_eligible" %}
+
+                        <span class="status met">
+                            Potentially Eligible
+                        </span>
+
+                    {% elif item.result.status == "not_eligible" %}
+
+                        <span class="status not_met">
+                            Not Eligible
+                        </span>
+
+                    {% else %}
+
+                        <span class="status unknown">
+                            Needs Review
+                        </span>
+
+                    {% endif %}
+                </p>
+
+                {% if item.result.failed_checks %}
+
+                    <p class="muted">
+                        Unmet requirement:
+                        {{ item.result.failed_checks|first }}
+                    </p>
+
+                {% elif item.result.action_required_checks %}
+
+                    <p class="muted">
+                        Action required:
+                        {{ item.result.action_required_checks|first }}
+                    </p>
+
+                {% elif item.result.unknown_checks %}
+
+                    <p class="muted">
+                        {{ item.result.unknown_checks|length }}
+                        requirement(s) need more information.
+                    </p>
+
+                {% else %}
+
+                    <p class="muted">
+                        View the full assessment for further information.
+                    </p>
+
+                {% endif %}
+
+                <p class="muted">
+                    {% if item.scholarship.verification_status == "verified" %}
+                        Source information verified
+                    {% else %}
+                        Source information partially verified
+                    {% endif %}
+                </p>
+
+                <div class="card-footer">
+
+                    <div class="actions">
+
+                        <a class="button"
+                           href="{% url 'scholarship_detail' item.scholarship.scholarship_id %}">
+                            View Details
+                        </a>
+
+                        <a class="button button-secondary"
+                           href="{{ item.scholarship.source_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Official Source
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="card">
+                <h3>No Scholarships Found</h3>
+
+                <p class="muted">
+                    Try changing your search or eligibility filters.
+                </p>
+
+                <a class="button" href="{% url 'dashboard' %}">
+                    Clear Filters
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

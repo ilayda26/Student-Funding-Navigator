@@ -1,0 +1,383 @@
+
+{% extends "students/base.html" %}
+
+{% block title %}Scholarship Details | Student Funding Navigator{% endblock %}
+{% block page_name %}Scholarship Details{% endblock %}
+
+{% block extra_css %}
+<style>
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .info-item {
+        background: #f3f5f9;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .check {
+        border-top: 1px solid var(--border);
+        padding: 16px 0;
+    }
+
+    .check-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .check p {
+        margin: 8px 0 0;
+    }
+
+    .remove-button {
+        background: #b83c3c;
+    }
+
+    @media (max-width: 750px) {
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<p>
+    <a href="{% url 'dashboard' %}">
+        &larr; Back to Scholarships
+    </a>
+</p>
+
+<!-- Scholarship Overview -->
+
+<div class="card">
+
+    <span class="provider">{{ scholarship.provider }}</span>
+
+    <h1>{{ scholarship.name }}</h1>
+
+    <p class="muted">
+        {{ scholarship.target_country }} &middot;
+        {{ scholarship.degree_level }}
+    </p>
+
+    <div class="actions">
+
+        {% if is_saved %}
+
+            <span class="status met">Saved</span>
+
+            <form method="post"
+                  action="{% url 'remove_saved_scholarship' scholarship.scholarship_id %}"
+                  onsubmit="return confirm('Remove this scholarship and its application status?');">
+
+                {% csrf_token %}
+
+                <button class="remove-button" type="submit">
+                    Remove from Saved
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <form method="post"
+                  action="{% url 'save_scholarship' scholarship.scholarship_id %}">
+
+                {% csrf_token %}
+
+                <button type="submit">Save Scholarship</button>
+
+            </form>
+
+        {% endif %}
+
+        <a class="button button-secondary"
+           href="{{ scholarship.source_url }}"
+           target="_blank"
+           rel="noopener noreferrer">
+            Official Website
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Funding Information -->
+
+<div class="card">
+
+    <h2>Funding Information</h2>
+
+    <div class="info-grid">
+
+        <div class="info-item">
+            <span class="muted">Monthly Funding</span>
+
+            <div class="funding">
+                {% if scholarship.funding.monthly_amount or scholarship.funding.monthly_amount == 0 %}
+                    {{ scholarship.funding.monthly_amount }}
+                    {{ scholarship.funding.currency }}
+                {% elif scholarship.funding.maximum_monthly_amount %}
+                    Up to {{ scholarship.funding.maximum_monthly_amount }}
+                    {{ scholarship.funding.currency }}
+                {% else %}
+                    Not specified
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="info-item">
+            <span class="muted">Annual Study Allowance</span>
+
+            <div class="funding">
+                {% if scholarship.funding.annual_study_allowance or scholarship.funding.annual_study_allowance == 0 %}
+                    {{ scholarship.funding.annual_study_allowance }}
+                    {{ scholarship.funding.currency }}
+                {% else %}
+                    Not specified
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="info-item">
+            <span class="muted">Funding Duration</span>
+
+            <p>
+                {% if scholarship.funding.minimum_duration_months and scholarship.funding.maximum_duration_months %}
+                    {{ scholarship.funding.minimum_duration_months }} -
+                    {{ scholarship.funding.maximum_duration_months }} months
+                {% else %}
+                    Not specified
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="info-item">
+            <span class="muted">Tuition Fees Covered</span>
+
+            <p>
+                {% if scholarship.funding.tuition_fees_covered == True %}
+                    Yes
+                {% elif scholarship.funding.tuition_fees_covered == False %}
+                    No
+                {% else %}
+                    Not specified
+                {% endif %}
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Eligibility Assessment -->
+
+<div class="card">
+
+    <h2>Your Eligibility Assessment</h2>
+
+    {% if result.status == "potentially_eligible" %}
+
+        <span class="status met">Potentially Eligible</span>
+
+    {% elif result.status == "not_eligible" %}
+
+        <span class="status not_met">Not Eligible</span>
+
+    {% else %}
+
+        <span class="status review">Needs Review</span>
+
+    {% endif %}
+
+    <p class="muted" style="margin-top: 15px;">
+        This assessment compares your profile with the recorded
+        scholarship requirements. It is not an official admission
+        or funding decision.
+    </p>
+
+    <h3>Eligibility Requirements</h3>
+
+    {% for check in result.checks %}
+
+        <div class="check">
+
+            <div class="check-header">
+
+                <strong>{{ check.name }}</strong>
+
+                <span class="status {{ check.result }}">
+
+                    {% if check.result == "not_met" %}
+                        Not Met
+                    {% elif check.result == "action_required" %}
+                        Action Required
+                    {% else %}
+                        {{ check.result|title }}
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+            <p class="muted">{{ check.message }}</p>
+
+        </div>
+
+    {% empty %}
+
+        <p class="muted">
+            No automatic eligibility checks are available.
+        </p>
+
+    {% endfor %}
+
+    <a class="button button-secondary"
+       href="{% url 'edit_profile' %}">
+        Update My Profile
+    </a>
+
+</div>
+
+<!-- Application Information -->
+
+<div class="card">
+
+    <h2>Application Information</h2>
+
+    <div class="info-grid">
+
+        <div class="info-item">
+            <span class="muted">Application Deadline</span>
+
+            <p>
+                {{ scholarship.application.deadline|default:"Not verified" }}
+            </p>
+        </div>
+
+        <div class="info-item">
+            <span class="muted">Funding Year</span>
+
+            <p>
+                {{ scholarship.application.funding_year|default:"Not specified" }}
+            </p>
+        </div>
+
+        <div class="info-item">
+            <span class="muted">Usual Funding Start</span>
+
+            <p>
+                {{ scholarship.application.usual_funding_start|default:"Not specified" }}
+            </p>
+        </div>
+
+        <div class="info-item">
+            <span class="muted">Application Method</span>
+
+            <p>
+                {{ scholarship.application.method|default:"Not specified"|title }}
+            </p>
+        </div>
+
+    </div>
+
+    {% if scholarship.application.application_periods %}
+
+        <h3 style="margin-top: 20px;">Application Periods</h3>
+
+        <ul>
+            {% for period in scholarship.application.application_periods %}
+                <li>
+                   {% if period.semester %}
+                        {{ period.semester }}
+                   {% elif period.start %}
+                        {{ period.start }}
+                    {% else %}
+                        Application period
+                    {% endif %}
+                    &mdash; {{ period.deadline }}
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% endif %}
+
+    <p class="muted" style="margin-top: 15px;">
+        Dates may depend on nationality, semester or funding cycle.
+        Confirm the applicable deadline with the scholarship provider.
+    </p>
+
+</div>
+
+<!-- Required Documents -->
+
+<div class="card">
+
+    <h2>Required Documents</h2>
+
+    <ul>
+        {% for document in scholarship.application.required_documents %}
+            <li>{{ document }}</li>
+        {% empty %}
+            <li>The document list has not yet been verified.</li>
+        {% endfor %}
+    </ul>
+
+    <p class="muted">
+        Additional documents may be required by the provider.
+    </p>
+
+    <a class="button"
+       href="{% url 'document_checklist' scholarship.scholarship_id %}">
+        Open Document Checklist
+    </a>
+
+</div>
+
+<!-- Source Verification -->
+
+<div class="card">
+
+    <h2>Source & Additional Information</h2>
+
+    <p>
+        <strong>Verification Status:</strong>
+
+        {% if scholarship.verification_status == "verified" %}
+            <span class="status met">Verified</span>
+        {% else %}
+            <span class="status review">Partially Verified</span>
+        {% endif %}
+    </p>
+
+    <p>
+        <strong>Last Information Check:</strong>
+        {{ scholarship.last_checked|date:"d M Y"|default:"Not available" }}
+    </p>
+
+    {% if result.review_reasons %}
+        <ul>
+            {% for reason in result.review_reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a class="button button-secondary"
+       href="{{ scholarship.source_url }}"
+       target="_blank"
+       rel="noopener noreferrer">
+        View Official Scholarship Source
+    </a>
+
+</div>
+
+{% endblock %}

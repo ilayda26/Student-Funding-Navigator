@@ -1,0 +1,206 @@
+
+{% extends "students/base.html" %}
+
+{% block title %}Saved Scholarships | Student Funding Navigator{% endblock %}
+{% block page_name %}Saved Scholarships{% endblock %}
+
+{% block extra_css %}
+<style>
+    .application-section {
+        background: #f3f5f9;
+        border-radius: 8px;
+        padding: 18px;
+        margin: 18px 0;
+    }
+
+    .remove-button {
+        background: #b83c3c;
+    }
+
+    .remove-button:hover {
+        background: #991b1b;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<h1>My Saved Scholarships</h1>
+
+<p class="muted">
+    Manage your saved opportunities and track your applications.
+</p>
+
+<div class="card">
+
+    <span class="muted">Total Saved Scholarships</span>
+
+    <span class="stat-value">
+        {{ saved_items|length }}
+    </span>
+
+</div>
+
+{% for item in saved_items %}
+
+    <article class="card">
+
+        <span class="provider">
+            {{ item.scholarship.provider }}
+        </span>
+
+        <h2>{{ item.scholarship.name }}</h2>
+
+        <p class="muted">
+            {{ item.scholarship.target_country }}
+            &middot;
+            {{ item.scholarship.degree_level }}
+        </p>
+
+        <div class="funding">
+
+            {% if item.scholarship.funding.monthly_amount != None %}
+
+                {{ item.scholarship.funding.monthly_amount }}
+                {{ item.scholarship.funding.currency }}
+
+            {% elif item.scholarship.funding.maximum_monthly_amount %}
+
+                Up to
+                {{ item.scholarship.funding.maximum_monthly_amount }}
+                {{ item.scholarship.funding.currency }}
+
+            {% else %}
+
+                Not specified
+
+            {% endif %}
+
+        </div>
+
+        <p class="muted">Monthly funding</p>
+
+        <div class="application-section">
+
+            <h3>Application Status</h3>
+
+            <p>
+                <strong>Current status:</strong>
+
+                {% if item.application_status == "accepted" %}
+
+                    <span class="status met">
+                        {{ item.get_application_status_display }}
+                    </span>
+
+                {% elif item.application_status == "rejected" %}
+
+                    <span class="status not_met">
+                        {{ item.get_application_status_display }}
+                    </span>
+
+                {% elif item.application_status == "not_started" %}
+
+                    <span class="status">
+                        {{ item.get_application_status_display }}
+                    </span>
+
+                {% else %}
+
+                    <span class="status review">
+                        {{ item.get_application_status_display }}
+                    </span>
+
+                {% endif %}
+            </p>
+
+            <form method="post"
+                  action="{% url 'update_application_status' item.scholarship.scholarship_id %}"
+                  class="actions">
+
+                {% csrf_token %}
+
+                <label for="status-{{ item.id }}">
+                    Update status:
+                </label>
+
+                <select name="application_status"
+                        id="status-{{ item.id }}">
+
+                    {% for value, label in status_choices %}
+
+                        <option value="{{ value }}"
+                            {% if item.application_status == value %}
+                                selected
+                            {% endif %}>
+                            {{ label }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit">
+                    Update Status
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="actions">
+
+            <a class="button"
+               href="{% url 'scholarship_detail' item.scholarship.scholarship_id %}">
+                View Details
+            </a>
+
+            <a class="button button-secondary"
+               href="{% url 'document_checklist' item.scholarship.scholarship_id %}">
+                Document Checklist
+            </a>
+
+            <a class="button button-secondary"
+               href="{{ item.scholarship.source_url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Official Source
+            </a>
+
+            <form method="post"
+                  action="{% url 'remove_saved_scholarship' item.scholarship.scholarship_id %}"
+                  onsubmit="return confirm('Remove this scholarship and its application status?');">
+
+                {% csrf_token %}
+
+                <button type="submit" class="remove-button">
+                    Remove
+                </button>
+
+            </form>
+
+        </div>
+
+    </article>
+
+{% empty %}
+
+    <div class="card">
+
+        <h2>No Saved Scholarships</h2>
+
+        <p class="muted">
+            Save scholarships to manage documents, deadlines
+            and application progress.
+        </p>
+
+        <a class="button"
+           href="{% url 'dashboard' %}#scholarships">
+            Explore Scholarships
+        </a>
+
+    </div>
+
+{% endfor %}
+
+{% endblock %}
